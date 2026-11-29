@@ -64,6 +64,10 @@
 		"type": true,
 		"diff": true,
 		"./service_coordinator_test.exe": true,
-		"./service_worker_test.exe": true
+		"./service_worker_test.exe": true,
+		"./probe_integer_boundaries.exe": true,
+		"./repro_compile_time_pmovmskb.exe": true,
+		"./.build/verify_lex_corpus_x64.exe": true,
+		"./.build/verify_lex_corpus_llvm.exe": true
 	}
 }
