@@ -126,7 +126,7 @@ Error :: struct {
 #if OS == .WINDOWS {
     #load "io_completion_ports.jai";
 } else #if OS == .LINUX {
-    // #load "thread_pool.jai"; // Uncomment to test or if you are using an old kernel. (This doesn't currently compile!)
+    //#load "thread_pool.jai"; // Uncomment to test or if you are using an old kernel. (This doesn't currently compile!)
     #load "io_uring.jai";
 } else #if OS == .MACOS {
     #assert CPU == .X64 "File_Async uses several x64 #asm blocks that have no ARM64 fallbacks yet.";
