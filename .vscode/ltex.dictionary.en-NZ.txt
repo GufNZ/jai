@@ -337,3 +337,7 @@ lexer
 subscripting
 preorder-list
 lexer-side
+repro
+pmovmskb
+VSCode
+lexer
