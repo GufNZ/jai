@@ -68,6 +68,7 @@
 		"./probe_integer_boundaries.exe": true,
 		"./repro_compile_time_pmovmskb.exe": true,
 		"./.build/verify_lex_corpus_x64.exe": true,
-		"./.build/verify_lex_corpus_llvm.exe": true
+		"./.build/verify_lex_corpus_llvm.exe": true,
+		"break": true
 	}
 }
