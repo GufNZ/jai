@@ -652,3 +652,4 @@
 {"rule":"APOSTROPHE_PLURAL_","sentence":"^\\QA rejected join may retain precisely the recycled slot created by the cleanup callback's balanced retain/release; original live slots, operation identity, task/queue publication and charges remain unchanged.\\E$"}
 {"rule":"PASSED_PAST","sentence":"^\\QThe focused x64 \\E(?:Dummy|Ina|Jimmy-|Dummy-|Maniquí-|Maniquíes-|Atrapa-|Dummy\\+|Dummy's\\+)[0-9]+\\Q run passed on its first attempt; a formatting-only follow-up rerun displayed all twelve metadata rollback groups and the final focused PASS.\\E$"}
 {"rule":"EN_WORD_COHERENCY","sentence":"^\\QAn isolated heap fixture verifies direct and synchronously blocking callbacks can reenter for both allocation and free, cannot spend the reserved charge, and leave no tracked allocation.\\E$"}
+{"rule":"ANY_BODY","sentence":"^\\QDeferred pushes have no body.\\E$"}
