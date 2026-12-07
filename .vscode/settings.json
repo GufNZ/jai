@@ -74,8 +74,8 @@
 		"./.build/scope_parser_tokens.exe": true,
 		"./.build/scope_service_snapshot.exe": true,
 		"test": true,
-		"/cygdrive/d/jai/modules/Jai_Parser/examples/.build/scope_parser_tokens.exe": true,
 		"./.build/scope_audit_verified.exe": true,
-		"./.build/scope_audit_checked.exe": true
+		"./.build/scope_audit_checked.exe": true,
+		"git check-ignore": true
 	}
 }
