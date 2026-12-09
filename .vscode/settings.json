@@ -76,6 +76,8 @@
 		"test": true,
 		"./.build/scope_audit_verified.exe": true,
 		"./.build/scope_audit_checked.exe": true,
-		"git check-ignore": true
+		"git check-ignore": true,
+		"expand": true,
+		"git -C D:/jai": true
 	}
 }
