@@ -93,6 +93,8 @@
 		"git merge-base": true,
 		"git fetch": true,
 		"git switch": true,
-		"git ls-remote": true
+		"git ls-remote": true,
+		"./service_store_wire_test.exe": true,
+		"./.build/char-wire-llvm/service_store_wire_test.exe": true
 	}
 }
