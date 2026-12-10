@@ -78,6 +78,21 @@
 		"./.build/scope_audit_checked.exe": true,
 		"git check-ignore": true,
 		"expand": true,
-		"git -C D:/jai": true
+		"git -C D:/jai": true,
+		"git ls-tree": true,
+		"git -C modules/Jai_Parser": true,
+		"git apply": true,
+		"git add": true,
+		"git commit": true,
+		"git push": true,
+		"git restore": true,
+		"wsl.exe": true,
+		"git config": true,
+		"git submodule": true,
+		"git rev-parse": true,
+		"git merge-base": true,
+		"git fetch": true,
+		"git switch": true,
+		"git ls-remote": true
 	}
 }

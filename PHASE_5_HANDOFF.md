@@ -5,13 +5,14 @@ On the new machine, resume only when asked.
 The previous implementation request was to complete Phase 5 in a few semantically bounded batches at a time, validating, committing and pushing as each batch was ready.
 Do not start Phase 6 under that request.
 
+Note that there was a small amount of continued phase 5 work done since this handoff was drafted - verify current progress.
+
 ## Restore the Workspace
 
 - Open the Jai SDK checkout root in VS Code.
-The previous root was `D:/jai` (Cygwin path `/cygdrive/d/jai`).
+The root is `D:/jai` (Cygwin path `/cygdrive/d/jai`).
 `modules/Jai_Parser` is a Git submodule, not an ordinary directory in the parent repository.
 Initialise the recorded submodule on a fresh checkout with `git submodule update --init --recursive -- modules/Jai_Parser`.
-Adapt paths for the new machine.
 Before future commits, verify the parser's branch and upstream; a fresh submodule checkout may be detached.
 - At export, root `main` and `origin/main` were at `251a8f6`; the gitlink and parser `main`/`origin/main` were at `78fb2b1`.
 The `export` parser commit only added `chat.7z`.
@@ -170,10 +171,10 @@ The AST reuse oracle uses queued, bidirectional pointer mapping to avoid recursi
 Benchmark observations are not an AST-copy keep/drop decision.
 - The current lexer option is `USE_SIMD` (default `true`), with x64 AVX-512F/BW, AVX2, SSE2 and scalar selection subject to OS and input/scratch bounds.
 Old forced-width flags are historical.
-Lossless reconstruction uses `preceding_trivia` plus `original_text`, including EOF; `trailing_trivia` was removed.
+Lossless reconstruction uses `preceding_trivia` plus `original_text`, including EOF
 The separate external adapter work remains deferred: token-only colon spans and line comments excluding the terminating newline are intentional conventions, not regressions to fix in Phase 5.
 
-## Saved User Preferences
+## Saved User Preferences - to be remembered in memories
 
 This portable reference brings together the saved `jai_style.md` and `coding_style.md` preferences.
 Carry these forward independently of whether Phase 5 resumes.
@@ -183,7 +184,7 @@ Carry these forward independently of whether Phase 5 resumes.
 - Use New Zealand English (`en-NZ`), not US English (`en-US`), in prose, documentation and responses.
 Preserve code identifiers and quoted source text.
 - Use tabs only for indentation in every file type, including Markdown.
-Never indent with spaces.
+Never indent or align with spaces; only tabs.
 Ordinary spaces between words or around syntax are not indentation.
 Always end newly created files with a final newline.
 - Use two spaces after terminal punctuation when the next prose sentence follows on the same line, including in TODO notes.
@@ -198,7 +199,7 @@ Use `[]u8` for raw content and `string` for text, not a generic `bytes` type.
 Use `#type,distinct` for identifiers and tokens that must not be confused.
 Represent float bits as plain `u32` or `u64`; hex-float encoding is for on-disk text formats only.
 - Do not invent `Optional(T)` or exceptions for Jai.
-Use `s64` with `-1` for unset numeric fields, nullable `*T` for other unset-capable fields, and explicit returned indications the caller must check, such as `success: bool, result: T`.
+Use `s64` with `-1` for unset numeric fields, nullable `*T` for other unset-capable fields, and explicit returned indications the caller must check, such as `success: bool, result: T` (always put the bool first).
 - Call Jai node/helper creation routines **builder functions** and use `builder_function_routes` for the parser architecture's draft capability label.
 Preserve the genuine C/C++ term **constructor** when discussing those languages.
 
@@ -241,7 +242,7 @@ Use explicit `#through` for grouped cases; empty cases do not fall through on th
 - Prefer `return (ifx ... then ... else ...)` for simple conditional return pairs.
 Prefer positive `ifx` conditions and swap branches to remove leading `!`; apply De Morgan's law as needed without changing short-circuit guards or evaluation order.
 Prefer multiline `ifx` except for short expressions embedded in arguments.
-Omit `then` or `else` only when Jai's omitted-branch semantics preserve the result.
+Omit `then` or `else` only when Jai's omitted-branch semantics preserve the result (the default/zero value).
 - Prefer truthiness in conditions: `value`, `flags & MASK`, `!value`, `!(flags & MASK)`, and `items.count` for nonemptiness.
 Preserve meaningful numeric or sentinel comparisons and fixture source text.
 Where an actual `bool` is needed, including inferred booleans, assignments, returns, `assert`, or book-formatted output, use `!!value`, `!!(flags & MASK)` or `!!items.count`; `&&` and `||` already produce `bool`.
@@ -263,6 +264,7 @@ Derive a pure enum member count with `COUNT :: #run enum_names(EnumName).count;`
 That counts declared names, not the maximum numeric value plus one; preserve sparse index bounds and semantic markers, and count explicit arrays when measuring their selected/ordered entries.
 - Inspect declared enum tags before assuming a success sentinel or mapping a nested status; use a separate `bool` winner when appropriate.
 Use `#if` for baked handle/type alternatives with different concrete fields: runtime `if` typechecks both branches, and `xx` cannot convert between distinct `Handle(K)` struct types.
+- Refer to the `how_to`s and modules src if more info about a jai topic is needed.
 
 ### Jai Ownership and Fixture Details
 
@@ -280,6 +282,7 @@ Reserved capacity does not allow indexing at `.count`; append with `array_add` o
 Mutex wrappers must take a `body: Code` block, as in `lock(mutex, #code { ... })` and matching `unlock`, with macro-local `defer` and `#insert body`; do not require a caller-created scope and a separate scope macro.
 Beta `0.2.030` requires the explicit `#code` at the call site.
 Do not expand either wrapper within a `defer` body: call an ordinary cleanup helper and use the wrapper inside it.
+Beta `0.3.x` deprecates using `` `defer `` over using the new Scope semantics - see the top of D:\jai\CHANGELOG.txt for more info.
 - `free` can forward null storage.
 Real-free probes must require non-null `old_memory`; guard the outer failure ordinal with the cleanup probe's `running` flag when they share an allocator callback.
 `Registration_Probe.guard` is the provider clone-array example.
@@ -300,7 +303,6 @@ Do not substitute execution subagents or VS Code tasks.
 For missing/incomplete captures, a bare prompt or `^C`, load `terminal_last_command` via `tool_search` if needed, then confirm its command and exit status before retrying.
 The tool reports the active terminal, which may be another session.
 In the user's Bash, `grep` is aliased to `grep -E`; use `Grep` for fixed-string selection/counting with `-F`/`-c`.
-Add `-E` to `Grep` for `|`, `{m,n}` or `()`.
 - Prefer a single `./run_all_tests.sh ...` invocation for parser checks.
 Extend the runner with options when needed rather than constructing a large inline command; keep `pipefail`, filtering, raw logs and exit-status handling inside it.
 Filter or summarise tool output for the agent, but give the user unfiltered compiler/test output for manual runs.
