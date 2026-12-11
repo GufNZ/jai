@@ -95,6 +95,13 @@
 		"git switch": true,
 		"git ls-remote": true,
 		"./service_store_wire_test.exe": true,
-		"./.build/char-wire-llvm/service_store_wire_test.exe": true
+		"./.build/char-wire-llvm/service_store_wire_test.exe": true,
+		"git -C D:/tmp/jai-phase6-483ae47/Jai_Parser": true,
+		"./service_traces_test.exe": true,
+		"mkdir": true,
+		"git -C D:/tmp/jai-phase6-sdk/modules/Jai_Parser": true,
+		"D:/tmp/jai-phase6-sdk/differential-check/differential_runner.exe": true,
+		"D:/tmp/jai-phase6-sdk/bin/jai.exe": true,
+		"mapfile": true
 	}
 }
