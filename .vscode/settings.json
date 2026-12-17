@@ -102,6 +102,22 @@
 		"git -C D:/tmp/jai-phase6-sdk/modules/Jai_Parser": true,
 		"D:/tmp/jai-phase6-sdk/differential-check/differential_runner.exe": true,
 		"D:/tmp/jai-phase6-sdk/bin/jai.exe": true,
-		"mapfile": true
+		"mapfile": true,
+		"git remote": true,
+		"sha256sum": true,
+		"./.build/phase7_p5_store_wire_x64.exe": true,
+		"./.build/phase7_p5_store_wire_llvm.exe": true,
+		"./.build/phase7_p1_coordinator.exe": true,
+		"./.build/phase7_p1_trace.exe": true,
+		"./.build/phase7_p1_trace_llvm.exe": true,
+		"git -C ../..": true,
+		"./.build/phase7_acceptance_status.exe": true,
+		"./.build/phase7_p1_attribution_x64.exe": true,
+		"./.build/phase7_p2_coordinator.exe": true,
+		"./.build/phase7_p2_native.exe": true,
+		"./.build/phase7_p2_native_llvm": true,
+		"./.build/phase7_p4_x64": true,
+		"./.build/phase7_acceptance_a12": true,
+		"./.build/phase7_no_ansi_runner.exe": true
 	}
 }

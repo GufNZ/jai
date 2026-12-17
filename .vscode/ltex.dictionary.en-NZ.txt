@@ -353,3 +353,11 @@ lexer
 repoll
 nullability
 Enqueue
+undispositioned
+lexer
+pagefile
+lexer
+changed-CWD
+lexer
+uninitialised
+subscripting
