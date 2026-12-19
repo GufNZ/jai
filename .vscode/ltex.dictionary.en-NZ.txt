@@ -361,3 +361,9 @@ changed-CWD
 lexer
 uninitialised
 subscripting
+enqueue
+cleanup-byte
+lexer
+lexer
+ASTs
+lexer
