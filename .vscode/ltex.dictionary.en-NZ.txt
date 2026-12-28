@@ -371,3 +371,11 @@ Btrfs
 tmpfs
 overlayfs
 writable
+cross-signedness
+uninstantiated
+rebindings
+non-entrypoint
+entrypoint-only
+variadic
+desugared
+redeclarations
